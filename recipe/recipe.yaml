@@ -11,6 +11,8 @@ package:
 source:
   url: https://github.com/coin3d/${{ name }}/archive/refs/tags/${{ version }}.tar.gz
   sha256: 1b1d7108cda96dd685c652eeb3c879b51ab0ec0d92ab061955c458e61863be6c
+  patches:
+    - patches/python_development_module.patch
 
 build:
   number: 0
