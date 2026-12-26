@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: pivy
-  version: "0.6.11"
+  version: "0.6.12"
 
 package:
   name: ${{ name }}
@@ -10,17 +10,11 @@ package:
 
 source:
   url: https://github.com/coin3d/${{ name }}/archive/refs/tags/${{ version }}.tar.gz
-  sha256: 78f79bd7d1ce7e8140ceba4b1220136ea1f14b4403b1e463c59fa892feed961e
-  patches:
-    - patches/windows_cmake_install_path_fix.patch
+  sha256: 1b1d7108cda96dd685c652eeb3c879b51ab0ec0d92ab061955c458e61863be6c
 
 build:
-  number: 2
+  number: 0
   string: py${{ python | version_to_buildstring }}qt${{ qt }}h${{ hash }}_${{ build_number }}
-  skip: ${{ match(python, ">3.11") and (qt == "5") }}
-  script:
-    env:
-      USE_QT6: ${{ "1" if qt == "6" else "0" }}
 
 requirements:
   build:
@@ -38,14 +32,8 @@ requirements:
   host:
     - python
     - coin3d
-    - if: qt == "6"
-      then:
-        - qt6-main
-        - soqt6
-    - if: qt == "5"
-      then:
-        - qt-main
-        - soqt
+    - qt6-main
+    - soqt6
     - if: linux
       then: libgl-devel
   run:
