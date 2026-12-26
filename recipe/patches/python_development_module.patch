@@ -1,0 +1,12 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -37,7 +37,7 @@
+ endif()
+ 
+-find_package(Python REQUIRED COMPONENTS Interpreter Development)
++find_package(Python REQUIRED COMPONENTS Interpreter Development.Module)
+ 
+ if (NOT PIVY_Python_SITEARCH)
+     SET(PIVY_Python_SITEARCH ${Python_SITEARCH})
+ endif()
